@@ -1,0 +1,22 @@
+{
+  "name": "pethaven-registration",
+  "version": "1.0.0",
+  "description": "Página web profesional de registro de mascotas",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "mascotas",
+    "registro",
+    "web",
+    "pet",
+    "registration"
+  ],
+  "author": "Alvarez Meza Jean Carlo",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

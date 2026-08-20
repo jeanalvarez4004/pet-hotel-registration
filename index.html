@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetHaven · Registro de Mascotas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --secondary: #ec4899;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --bg-dark: #0f172a;
+      --bg-card: rgba(30, 41, 59, 0.8);
+      --glass: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated Background */
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .bg-animation::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: 
+        radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(236, 72, 153, 0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(245, 158, 11, 0.2) 0%, transparent 50%);
+      animation: bgFloat 20s ease-in-out infinite;
+    }
+
+    @keyframes bgFloat {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(30px, -30px) rotate(5deg); }
+      66% { transform: translate(-20px, 20px) rotate(-5deg); }
+    }
+
+    /* Floating Particles */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 50%;
+      animation: particleFloat linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes particleFloat {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      animation: slideDown 0.8s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 10px 40px rgba(99, 102, 241, 0.4);
+      margin-bottom: 24px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff 0%, var(--secondary) 50%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 3s ease-in-out infinite;
+      background-size: 200% 200%;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    @media (min-width: 900px) {
+      .container {
+        grid-template-columns: 420px 1fr;
+        align-items: start;
+      }
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 32px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      animation: cardAppear 0.6s ease-out;
+    }
+
+    @keyframes cardAppear {
+      from { opacity: 0; transform: translateY(30px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .card-header .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+    }
+
+    .card-header h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    /* Form Styles */
+    .form-group {
+      margin-bottom: 20px;
+      animation: fadeInUp 0.5s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .form-group:nth-child(1) { animation-delay: 0.1s; }
+    .form-group:nth-child(2) { animation-delay: 0.15s; }
+    .form-group:nth-child(3) { animation-delay: 0.2s; }
+    .form-group:nth-child(4) { animation-delay: 0.25s; }
+    .form-group:nth-child(5) { animation-delay: 0.3s; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--glass-border);
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+      transform: translateY(-2px);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2394a3b8' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* Emoji Selector */
+    .emoji-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .emoji-btn {
+      width: 56px;
+      height: 56px;
+      border: 2px solid var(--glass-border);
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.2);
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .emoji-btn:hover {
+      transform: scale(1.15) rotate(5deg);
+      border-color: var(--primary);
+    }
+
+    .emoji-btn.selected {
+      border-color: var(--secondary);
+      background: rgba(236, 72, 153, 0.2);
+      box-shadow: 0 0 20px rgba(236, 72, 153, 0.4);
+      transform: scale(1.1);
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      width: 100%;
+      padding: 18px;
+      border: none;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      background-size: 200% 200%;
+      box-shadow: 0 15px 35px rgba(99, 102, 241, 0.4);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .submit-btn:hover {
+      background-position: 100% 0;
+      transform: translateY(-3px);
+      box-shadow: 0 20px 45px rgba(236, 72, 153, 0.5);
+    }
+
+    .submit-btn:hover::before {
+      left: 100%;
+    }
+
+    .submit-btn:active {
+      transform: translateY(-1px) scale(0.98);
+    }
+
+    /* Stats Section */
+    .stats-section {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      flex: 1;
+      min-width: 100px;
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--secondary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Search Bar */
+    .search-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .search-input input {
+      width: 100%;
+    }
+
+    .clear-btn {
+      padding: 14px 24px;
+      border: 2px solid var(--glass-border);
+      border-radius: 14px;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .clear-btn:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    /* Pet Grid */
+    .pet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .pet-card {
+      border-radius: 20px;
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: cardSlideIn 0.6s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .pet-card:nth-child(1) { animation-delay: 0.1s; }
+    .pet-card:nth-child(2) { animation-delay: 0.2s; }
+    .pet-card:nth-child(3) { animation-delay: 0.3s; }
+    .pet-card:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes cardSlideIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .pet-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+      border-color: var(--primary);
+    }
+
+    .pet-header {
+      height: 100px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pet-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(255,255,255,0.2) 0%, transparent 50%);
+      animation: headerShine 3s ease-in-out infinite;
+    }
+
+    @keyframes headerShine {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .pet-body {
+      padding: 24px;
+    }
+
+    .pet-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .pet-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .pet-breed {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .pet-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .detail-item {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.2);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .detail-item strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .pet-notes {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+    }
+
+    .pet-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid var(--glass-border);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .action-btn.edit:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .action-btn.delete:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      border: 2px dashed var(--glass-border);
+      border-radius: 24px;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+
+    .empty-state .icon {
+      font-size: 4rem;
+      margin-bottom: 16px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      padding: 16px 28px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      z-index: 1000;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--glass-border);
+      margin-top: 40px;
+    }
+
+    footer strong {
+      color: var(--secondary);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      
+      .pet-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .stats-section {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-animation"></div>
+  
+  <header>
+    <div class="logo">
+      <span>🐾</span>
+      <span>PetHaven</span>
+    </div>
+    <h1>Registro de Mascotas</h1>
+    <p class="subtitle">Registra y administra las mascotas de tu hogar de forma fácil y elegante. Todos tus datos se guardan localmente en tu navegador.</p>
+  </header>
+
+  <main class="container">
+    <!-- Registration Form -->
+    <section class="glass-card" id="formSection">
+      <div class="card-header">
+        <div class="icon">📝</div>
+        <h2>Nueva Mascota</h2>
+      </div>
+      
+      <form id="petForm" novalidate>
+        <div class="form-group">
+          <label for="petName">Nombre *</label>
+          <input type="text" id="petName" placeholder="Ej: Max, Luna, Rocky..." required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="petType">Tipo *</label>
+            <select id="petType" required>
+              <option value="">Seleccionar...</option>
+              <option value="Perro">🐕 Perro</option>
+              <option value="Gato">🐱 Gato</option>
+              <option value="Conejo">🐰 Conejo</option>
+              <option value="Hámster">🐹 Hámster</option>
+              <option value="Ave">🐦 Ave</option>
+              <option value="Tortuga">🐢 Tortuga</option>
+              <option value="Pez">🐠 Pez</option>
+              <option value="Otro">🐾 Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="petBreed">Raza</label>
+            <input type="text" id="petBreed" placeholder="Ej: Labrador, Siamés...">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="petAge">Edad *</label>
+            <input type="number" id="petAge" placeholder="Años" min="0" step="0.5" required>
+          </div>
+          <div class="form-group">
+            <label for="petWeight">Peso (kg)</label>
+            <input type="number" id="petWeight" placeholder="Kilogramos" min="0" step="0.1">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="petGender">Sexo</label>
+            <select id="petGender">
+              <option value="">No especificado</option>
+              <option value="Macho">Macho</option>
+              <option value="Hembra">Hembra</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="petColor">Color / Pelaje</label>
+            <input type="text" id="petColor" placeholder="Ej: Negro, Blanco y negro...">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Ícono de Mascota</label>
+          <div class="emoji-selector" id="emojiSelector">
+            <button type="button" class="emoji-btn selected" data-emoji="🐕">🐕</button>
+            <button type="button" class="emoji-btn" data-emoji="🐱">🐱</button>
+            <button type="button" class="emoji-btn" data-emoji="🐰">🐰</button>
+            <button type="button" class="emoji-btn" data-emoji="🐹">🐹</button>
+            <button type="button" class="emoji-btn" data-emoji="🐦">🐦</button>
+            <button type="button" class="emoji-btn" data-emoji="🐢">🐢</button>
+            <button type="button" class="emoji-btn" data-emoji="🐠">🐠</button>
+            <button type="button" class="emoji-btn" data-emoji="🐾">🐾</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="petNotes">Notas / Cuidados</label>
+          <textarea id="petNotes" placeholder="Alergias, vacunas, preferencias, anécdotas..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          ✨ Registrar Mascota
+        </button>
+      </form>
+    </section>
+
+    <!-- Pet Listings -->
+    <section class="glass-card" id="listSection">
+      <div class="card-header">
+        <div class="icon">📋</div>
+        <h2>Mascotas Registradas</h2>
+      </div>
+
+      <div class="stats-section" id="stats">
+        <div class="stat-card">
+          <div class="stat-value" id="totalCount">0</div>
+          <div class="stat-label">Total</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="dogCount">0</div>
+          <div class="stat-label">Perros</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="catCount">0</div>
+          <div class="stat-label">Gatos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="totalWeight">0</div>
+          <div class="stat-label">Kg Total</div>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <div class="search-input">
+          <input type="text" id="searchInput" placeholder="🔍 Buscar por nombre o raza...">
+        </div>
+        <button class="clear-btn" id="clearAllBtn">🗑️ Limpiar Todo</button>
+      </div>
+
+      <div class="pet-grid" id="petGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Hecho con <strong>❤️</strong> para las mascotas · Los datos se guardan localmente en tu navegador</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Pet Registration App
+    const App = {
+      STORAGE_KEY: 'pethaven_pets',
+      pets: [],
+      selectedEmoji: '🐕',
+      editingId: null,
+
+      init() {
+        this.loadPets();
+        this.setupEventListeners();
+        this.createParticles();
+        this.render();
+      },
+
+      loadPets() {
+        const stored = localStorage.getItem(this.STORAGE_KEY);
+        if (stored) {
+          this.pets = JSON.parse(stored);
+        } else {
+          // Sample data
+          this.pets = [
+            {
+              id: 1,
+              name: 'Max',
+              type: 'Perro',
+              breed: 'Labrador Retriever',
+              age: 3,
+              weight: 30,
+              gender: 'Macho',
+              color: 'Dorado',
+              emoji: '🐕',
+              notes: 'Muy juguetón, le encanta nadar y pasear por el parque.'
+            },
+            {
+              id: 2,
+              name: 'Luna',
+              type: 'Gato',
+              breed: 'Siamés',
+              age: 2,
+              weight: 4,
+              gender: 'Hembra',
+              color: 'Crema y marrón',
+              emoji: '🐱',
+              notes: 'Independiente pero cariñosa. Le gusta dormir en ventanas.'
+            }
+          ];
+          this.savePets();
+        }
+      },
+
+      savePets() {
+        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.pets));
+      },
+
+      setupEventListeners() {
+        // Form submission
+        document.getElementById('petForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          this.handleSubmit();
+        });
+
+        // Emoji selector
+        document.querySelectorAll('.emoji-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            this.selectedEmoji = btn.dataset.emoji;
+          });
+        });
+
+        // Search
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+          this.render(e.target.value);
+        });
+
+        // Clear all
+        document.getElementById('clearAllBtn').addEventListener('click', () => {
+          if (this.pets.length === 0) return;
+          if (confirm('¿Estás seguro de eliminar TODAS las mascotas?')) {
+            this.pets = [];
+            this.savePets();
+            this.render();
+            this.showToast('🗑️ Registro vaciado');
+          }
+        });
+
+        // Pet actions (delegation)
+        document.getElementById('petGrid').addEventListener('click', (e) => {
+          const editBtn = e.target.closest('.edit');
+          const deleteBtn = e.target.closest('.delete');
+          
+          if (editBtn) {
+            this.editPet(parseInt(editBtn.dataset.id));
+          } else if (deleteBtn) {
+            this.deletePet(parseInt(deleteBtn.dataset.id));
+          }
+        });
+      },
+
+      handleSubmit() {
+        const name = document.getElementById('petName').value.trim();
+        const type = document.getElementById('petType').value;
+        const age = document.getElementById('petAge').value;
+
+        if (!name || !type || !age) {
+          this.showToast('⚠️ Por favor completa los campos obligatorios');
+          return;
+        }
+
+        const petData = {
+          name,
+          type,
+          breed: document.getElementById('petBreed').value.trim(),
+          age: parseFloat(age),
+          weight: document.getElementById('petWeight').value ? parseFloat(document.getElementById('petWeight').value) : null,
+          gender: document.getElementById('petGender').value,
+          color: document.getElementById('petColor').value.trim(),
+          emoji: this.selectedEmoji,
+          notes: document.getElementById('petNotes').value.trim()
+        };
+
+        if (this.editingId) {
+          petData.id = this.editingId;
+          this.pets = this.pets.map(p => p.id === this.editingId ? petData : p);
+          this.showToast(`✏️ ${petData.name} actualizada`);
+        } else {
+          petData.id = Date.now();
+          this.pets.unshift(petData);
+          this.showToast(`🐾 ${petData.name} registrada`);
+        }
+
+        this.savePets();
+        this.resetForm();
+        this.render();
+      },
+
+      resetForm() {
+        document.getElementById('petForm').reset();
+        this.editingId = null;
+        this.selectedEmoji = '🐕';
+        document.querySelectorAll('.emoji-btn').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.emoji === '🐕');
+        });
+        document.getElementById('submitBtn').textContent = '✨ Registrar Mascota';
+      },
+
+      editPet(id) {
+        const pet = this.pets.find(p => p.id === id);
+        if (!pet) return;
+
+        this.editingId = id;
+        document.getElementById('petName').value = pet.name;
+        document.getElementById('petType').value = pet.type;
+        document.getElementById('petBreed').value = pet.breed || '';
+        document.getElementById('petAge').value = pet.age;
+        document.getElementById('petWeight').value = pet.weight || '';
+        document.getElementById('petGender').value = pet.gender || '';
+        document.getElementById('petColor').value = pet.color || '';
+        document.getElementById('petNotes').value = pet.notes || '';
+        
+        this.selectedEmoji = pet.emoji || '🐕';
+        document.querySelectorAll('.emoji-btn').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.emoji === this.selectedEmoji);
+        });
+
+        document.getElementById('submitBtn').textContent = '💾 Guardar Cambios';
+        document.getElementById('formSection').scrollIntoView({ behavior: 'smooth' });
+        this.showToast(`📝 Editando a ${pet.name}`);
+      },
+
+      deletePet(id) {
+        const card = document.querySelector(`[data-id="${id}"]`).closest('.pet-card');
+        card.style.transform = 'scale(0.8)';
+        card.style.opacity = '0';
+
+        setTimeout(() => {
+          const pet = this.pets.find(p => p.id === id);
+          this.pets = this.pets.filter(p => p.id !== id);
+          this.savePets();
+          if (this.editingId === id) this.resetForm();
+          this.render();
+          this.showToast(`🗑️ ${pet?.name || 'Mascota'} eliminada`);
+        }, 300);
+      },
+
+      render(filter = '') {
+        const grid = document.getElementById('petGrid');
+        let filtered = this.pets;
+
+        if (filter) {
+          const f = filter.toLowerCase();
+          filtered = this.pets.filter(p => 
+            p.name.toLowerCase().includes(f) || 
+            (p.breed && p.breed.toLowerCase().includes(f))
+          );
+        }
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <div class="icon">🐾</div>
+              <p>${this.pets.length === 0 
+                ? 'Aún no hay mascotas registradas. ¡Añade la primera!' 
+                : 'No se encontraron resultados para tu búsqueda.'}</p>
+            </div>
+          `;
+        } else {
+          grid.innerHTML = filtered.map((pet, index) => `
+            <article class="pet-card" style="animation-delay: ${index * 0.1}s">
+              <div class="pet-header">${pet.emoji || '🐾'}</div>
+              <div class="pet-body">
+                <div class="pet-name">
+                  ${this.escapeHtml(pet.name)}
+                  ${pet.age ? `<span class="pet-badge">${this.formatAge(pet.age)}</span>` : ''}
+                </div>
+                <div class="pet-breed">${this.escapeHtml(pet.breed || 'Sin raza')} · ${this.escapeHtml(pet.type)}</div>
+                
+                <div class="pet-details">
+                  <div class="detail-item">
+                    Edad
+                    <strong>${this.formatAge(pet.age)}</strong>
+                  </div>
+                  <div class="detail-item">
+                    Peso
+                    <strong>${pet.weight ? pet.weight + ' kg' : '—'}</strong>
+                  </div>
+                  <div class="detail-item">
+                    Color
+                    <strong>${this.escapeHtml(pet.color || '—')}</strong>
+                  </div>
+                  <div class="detail-item">
+                    Sexo
+                    <strong>${this.escapeHtml(pet.gender || '—')}</strong>
+                  </div>
+                  ${pet.notes ? `
+                    <div class="detail-item pet-notes">
+                      Notas
+                      <strong>${this.escapeHtml(pet.notes)}</strong>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div class="pet-actions">
+                  <button class="action-btn edit" data-id="${pet.id}">✏️ Editar</button>
+                  <button class="action-btn delete" data-id="${pet.id}">🗑️ Eliminar</button>
+                </div>
+              </div>
+            </article>
+          `).join('');
+        }
+
+        this.updateStats();
+      },
+
+      updateStats() {
+        document.getElementById('totalCount').textContent = this.pets.length;
+        document.getElementById('dogCount').textContent = this.pets.filter(p => p.type === 'Perro').length;
+        document.getElementById('catCount').textContent = this.pets.filter(p => p.type === 'Gato').length;
+        
+        const totalWeight = this.pets.reduce((sum, p) => sum + (p.weight || 0), 0);
+        document.getElementById('totalWeight').textContent = totalWeight.toFixed(1);
+      },
+
+      formatAge(age) {
+        if (!age) return '—';
+        if (age < 1) return Math.round(age * 12) + ' meses';
+        return Number.isInteger(age) ? age + ' años' : age.toFixed(1) + ' años';
+      },
+
+      escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      },
+
+      showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3000);
+      },
+
+      createParticles() {
+        const colors = ['rgba(99, 102, 241, 0.6)', 'rgba(236, 72, 153, 0.6)', 'rgba(245, 158, 11, 0.6)'];
+        
+        for (let i = 0; i < 20; i++) {
+          const particle = document.createElement('div');
+          particle.className = 'particle';
+          particle.style.width = particle.style.height = Math.random() * 8 + 4 + 'px';
+          particle.style.left = Math.random() * 100 + 'vw';
+          particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+          particle.style.animationDuration = Math.random() * 15 + 10 + 's';
+          particle.style.animationDelay = Math.random() * -20 + 's';
+          document.body.appendChild(particle);
+        }
+      }
+    };
+
+    // Initialize app
+    document.addEventListener('DOMContentLoaded', () => App.init());
+  </script>
+</body>
+</html>
