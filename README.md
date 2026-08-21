@@ -36,3 +36,4 @@ Alvarez Meza Jean Carlo
 ## Fecha
 
 Agosto 2026
+Deploy trigger
