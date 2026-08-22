@@ -6,1105 +6,363 @@
   <title>PetHaven · Registro de Mascotas</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --primary: #6366f1;
-      --primary-dark: #4f46e5;
-      --secondary: #ec4899;
-      --accent: #f59e0b;
-      --success: #10b981;
-      --danger: #ef4444;
-      --bg-dark: #0f172a;
-      --bg-card: rgba(30, 41, 59, 0.8);
-      --glass: rgba(255, 255, 255, 0.05);
-      --glass-border: rgba(255, 255, 255, 0.1);
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: var(--bg-dark);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* Animated Background */
-    .bg-animation {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      overflow: hidden;
-    }
-
-    .bg-animation::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: 
-        radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.3) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 80%, rgba(236, 72, 153, 0.3) 0%, transparent 50%),
-        radial-gradient(ellipse at 50% 50%, rgba(245, 158, 11, 0.2) 0%, transparent 50%);
-      animation: bgFloat 20s ease-in-out infinite;
-    }
-
-    @keyframes bgFloat {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      33% { transform: translate(30px, -30px) rotate(5deg); }
-      66% { transform: translate(-20px, 20px) rotate(-5deg); }
-    }
-
-    /* Floating Particles */
-    .particle {
-      position: fixed;
-      pointer-events: none;
-      border-radius: 50%;
-      animation: particleFloat linear infinite;
-      opacity: 0.6;
-    }
-
-    @keyframes particleFloat {
-      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-      10% { opacity: 0.6; }
-      90% { opacity: 0.6; }
-      100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
-    }
-
-    /* Header */
-    header {
-      text-align: center;
-      padding: 60px 20px 40px;
-      animation: slideDown 0.8s ease-out;
-    }
-
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      padding: 12px 24px;
-      border-radius: 50px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      box-shadow: 0 10px 40px rgba(99, 102, 241, 0.4);
-      margin-bottom: 24px;
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
-
-    h1 {
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 800;
-      margin-bottom: 16px;
-      background: linear-gradient(135deg, #fff 0%, var(--secondary) 50%, var(--accent) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: shimmer 3s ease-in-out infinite;
-      background-size: 200% 200%;
-    }
-
-    @keyframes shimmer {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      max-width: 600px;
-      margin: 0 auto;
-      line-height: 1.6;
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 30px;
-    }
-
-    @media (min-width: 900px) {
-      .container {
-        grid-template-columns: 420px 1fr;
-        align-items: start;
-      }
-    }
-
-    /* Glass Card */
-    .glass-card {
-      background: var(--bg-card);
-      border: 1px solid var(--glass-border);
-      border-radius: 24px;
-      padding: 32px;
-      backdrop-filter: blur(20px);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-      animation: cardAppear 0.6s ease-out;
-    }
-
-    @keyframes cardAppear {
-      from { opacity: 0; transform: translateY(30px) scale(0.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .card-header .icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
-    }
-
-    .card-header h2 {
-      font-size: 1.4rem;
-      font-weight: 700;
-    }
-
-    /* Form Styles */
-    .form-group {
-      margin-bottom: 20px;
-      animation: fadeInUp 0.5s ease-out;
-      animation-fill-mode: both;
-    }
-
-    .form-group:nth-child(1) { animation-delay: 0.1s; }
-    .form-group:nth-child(2) { animation-delay: 0.15s; }
-    .form-group:nth-child(3) { animation-delay: 0.2s; }
-    .form-group:nth-child(4) { animation-delay: 0.25s; }
-    .form-group:nth-child(5) { animation-delay: 0.3s; }
-
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 14px 16px;
-      border: 2px solid var(--glass-border);
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.3);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 1rem;
-      transition: all 0.3s ease;
-      outline: none;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
-      transform: translateY(-2px);
-    }
-
-    input::placeholder, textarea::placeholder {
-      color: var(--text-muted);
-    }
-
-    select {
-      cursor: pointer;
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2394a3b8' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 16px center;
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 80px;
-    }
-
-    /* Emoji Selector */
-    .emoji-selector {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .emoji-btn {
-      width: 56px;
-      height: 56px;
-      border: 2px solid var(--glass-border);
-      border-radius: 16px;
-      background: rgba(0, 0, 0, 0.2);
-      font-size: 1.8rem;
-      cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .emoji-btn:hover {
-      transform: scale(1.15) rotate(5deg);
-      border-color: var(--primary);
-    }
-
-    .emoji-btn.selected {
-      border-color: var(--secondary);
-      background: rgba(236, 72, 153, 0.2);
-      box-shadow: 0 0 20px rgba(236, 72, 153, 0.4);
-      transform: scale(1.1);
-    }
-
-    /* Submit Button */
-    .submit-btn {
-      width: 100%;
-      padding: 18px;
-      border: none;
-      border-radius: 16px;
-      font-family: inherit;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #fff;
-      cursor: pointer;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      background-size: 200% 200%;
-      box-shadow: 0 15px 35px rgba(99, 102, 241, 0.4);
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .submit-btn::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-      transition: left 0.5s ease;
-    }
-
-    .submit-btn:hover {
-      background-position: 100% 0;
-      transform: translateY(-3px);
-      box-shadow: 0 20px 45px rgba(236, 72, 153, 0.5);
-    }
-
-    .submit-btn:hover::before {
-      left: 100%;
-    }
-
-    .submit-btn:active {
-      transform: translateY(-1px) scale(0.98);
-    }
-
-    /* Stats Section */
-    .stats-section {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .stat-card {
-      flex: 1;
-      min-width: 100px;
-      padding: 20px;
-      border-radius: 18px;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      text-align: center;
-      transition: all 0.3s ease;
-    }
-
-    .stat-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--primary);
-    }
-
-    .stat-value {
-      font-size: 2rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--secondary), var(--accent));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .stat-label {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    /* Search Bar */
-    .search-bar {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .search-input {
-      flex: 1;
-      min-width: 200px;
-    }
-
-    .search-input input {
-      width: 100%;
-    }
-
-    .clear-btn {
-      padding: 14px 24px;
-      border: 2px solid var(--glass-border);
-      border-radius: 14px;
-      background: transparent;
-      color: var(--text);
-      font-family: inherit;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .clear-btn:hover {
-      border-color: var(--danger);
-      color: var(--danger);
-      background: rgba(239, 68, 68, 0.1);
-    }
-
-    /* Pet Grid */
-    .pet-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .pet-card {
-      border-radius: 20px;
-      border: 1px solid var(--glass-border);
-      overflow: hidden;
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      animation: cardSlideIn 0.6s ease-out;
-      animation-fill-mode: both;
-    }
-
-    .pet-card:nth-child(1) { animation-delay: 0.1s; }
-    .pet-card:nth-child(2) { animation-delay: 0.2s; }
-    .pet-card:nth-child(3) { animation-delay: 0.3s; }
-    .pet-card:nth-child(4) { animation-delay: 0.4s; }
-
-    @keyframes cardSlideIn {
-      from { opacity: 0; transform: translateY(30px) scale(0.9); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .pet-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
-      border-color: var(--primary);
-    }
-
-    .pet-header {
-      height: 100px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .pet-header::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: 
-        radial-gradient(circle at 20% 50%, rgba(255,255,255,0.3) 0%, transparent 50%),
-        radial-gradient(circle at 80% 50%, rgba(255,255,255,0.2) 0%, transparent 50%);
-      animation: headerShine 3s ease-in-out infinite;
-    }
-
-    @keyframes headerShine {
-      0%, 100% { opacity: 0.5; }
-      50% { opacity: 1; }
-    }
-
-    .pet-body {
-      padding: 24px;
-    }
-
-    .pet-name {
-      font-size: 1.5rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-
-    .pet-badge {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 20px;
-      background: rgba(245, 158, 11, 0.2);
-      color: var(--accent);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-    }
-
-    .pet-breed {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 16px;
-    }
-
-    .pet-details {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .detail-item {
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.2);
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .detail-item strong {
-      display: block;
-      color: var(--text);
-      font-size: 0.95rem;
-      margin-top: 4px;
-    }
-
-    .pet-notes {
-      grid-column: 1 / -1;
-      margin-top: 8px;
-    }
-
-    .pet-actions {
-      display: flex;
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .action-btn {
-      flex: 1;
-      padding: 12px;
-      border-radius: 12px;
-      border: 2px solid var(--glass-border);
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .action-btn.edit:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: rgba(99, 102, 241, 0.1);
-    }
-
-    .action-btn.delete:hover {
-      border-color: var(--danger);
-      color: var(--danger);
-      background: rgba(239, 68, 68, 0.1);
-    }
-
-    /* Empty State */
-    .empty-state {
-      text-align: center;
-      padding: 60px 20px;
-      border: 2px dashed var(--glass-border);
-      border-radius: 24px;
-      color: var(--text-muted);
-      grid-column: 1 / -1;
-    }
-
-    .empty-state .icon {
-      font-size: 4rem;
-      margin-bottom: 16px;
-      animation: bounce 2s ease-in-out infinite;
-    }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-15px); }
-    }
-
-    /* Toast Notification */
-    .toast {
-      position: fixed;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      padding: 16px 28px;
-      border-radius: 16px;
-      background: var(--bg-card);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 600;
-      z-index: 1000;
-      opacity: 0;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 32px 20px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      border-top: 1px solid var(--glass-border);
-      margin-top: 40px;
-    }
-
-    footer strong {
-      color: var(--secondary);
-    }
-
-    /* Responsive */
-    @media (max-width: 600px) {
-      .form-row {
-        grid-template-columns: 1fr;
-      }
-      
-      .pet-grid {
-        grid-template-columns: 1fr;
-      }
-      
-      .stats-section {
-        justify-content: center;
-      }
-    }
+    :root{--primary:#6366f1;--primary-dark:#4f46e5;--secondary:#ec4899;--accent:#f59e0b;--success:#10b981;--danger:#ef4444;--bg-dark:#0f172a;--bg-card:rgba(30,41,59,0.8);--glass:rgba(255,255,255,0.05);--glass-border:rgba(255,255,255,0.1);--text:#f1f5f9;--text-muted:#94a3b8}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;background:var(--bg-dark);color:var(--text);min-height:100vh;overflow-x:hidden;cursor:none}
+
+    .cursor-dot{position:fixed;width:8px;height:8px;background:#fff;border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .15s ease,height .15s ease,background .15s ease;mix-blend-mode:difference}
+    .cursor-ring{position:fixed;width:40px;height:40px;border:2px solid rgba(236,72,153,0.5);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .25s cubic-bezier(.4,0,.2,1),height .25s cubic-bezier(.4,0,.2,1),border-color .3s,background .3s}
+    .cursor-glow{position:fixed;width:350px;height:350px;background:radial-gradient(circle,rgba(99,102,241,0.07) 0%,transparent 70%);border-radius:50%;pointer-events:none;z-index:1;transform:translate(-50%,-50%)}
+    .cursor-dot.hovering{width:50px;height:50px;background:rgba(236,72,153,0.12);mix-blend-mode:normal}
+    .cursor-ring.hovering{width:60px;height:60px;border-color:var(--accent);background:rgba(245,158,11,0.06)}
+    .cursor-dot.clicking{width:6px;height:6px;background:var(--secondary)}
+    .cursor-ring.clicking{width:30px;height:30px;border-color:var(--secondary)}
+    @media(max-width:768px){.cursor-dot,.cursor-ring,.cursor-glow{display:none!important}body,input,select,textarea,button{cursor:auto!important}}
+
+    .bg-aurora{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-10;overflow:hidden}
+    .aurora-layer{position:absolute;width:200%;height:200%;top:-50%;left:-50%;filter:blur(80px);opacity:.4}
+    .aurora-1{background:radial-gradient(ellipse at 20% 30%,rgba(99,102,241,0.5) 0%,transparent 50%),radial-gradient(ellipse at 70% 60%,rgba(236,72,153,0.4) 0%,transparent 50%);animation:auroraMove1 25s ease-in-out infinite}
+    .aurora-2{background:radial-gradient(ellipse at 60% 20%,rgba(245,158,11,0.3) 0%,transparent 50%),radial-gradient(ellipse at 30% 80%,rgba(16,185,129,0.3) 0%,transparent 50%);animation:auroraMove2 30s ease-in-out infinite}
+    .aurora-3{background:radial-gradient(ellipse at 80% 40%,rgba(139,92,246,0.25) 0%,transparent 40%),radial-gradient(ellipse at 20% 70%,rgba(236,72,153,0.2) 0%,transparent 40%);animation:auroraMove3 35s ease-in-out infinite}
+    @keyframes auroraMove1{0%,100%{transform:translate(0,0) rotate(0deg) scale(1)}25%{transform:translate(5%,-8%) rotate(3deg) scale(1.05)}50%{transform:translate(-3%,5%) rotate(-2deg) scale(.95)}75%{transform:translate(4%,3%) rotate(2deg) scale(1.02)}}
+    @keyframes auroraMove2{0%,100%{transform:translate(0,0) rotate(0deg)}33%{transform:translate(-6%,4%) rotate(-3deg)}66%{transform:translate(4%,-6%) rotate(3deg)}}
+    @keyframes auroraMove3{0%,100%{transform:translate(0,0) rotate(0deg) scale(1)}50%{transform:translate(3%,3%) rotate(2deg) scale(1.1)}}
+    .orb{position:fixed;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:-5}
+    .orb-1{width:400px;height:400px;background:rgba(99,102,241,0.15);top:10%;left:-5%;animation:orbF1 20s ease-in-out infinite}
+    .orb-2{width:350px;height:350px;background:rgba(236,72,153,0.12);bottom:10%;right:-5%;animation:orbF2 24s ease-in-out infinite}
+    .orb-3{width:250px;height:250px;background:rgba(245,158,11,0.1);top:50%;left:40%;animation:orbF3 18s ease-in-out infinite}
+    @keyframes orbF1{0%,100%{transform:translate(0,0)}50%{transform:translate(80px,60px)}}
+    @keyframes orbF2{0%,100%{transform:translate(0,0)}50%{transform:translate(-70px,-50px)}}
+    @keyframes orbF3{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-40px)}}
+    .bg-grid{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-8;background-image:linear-gradient(rgba(99,102,241,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,0.03) 1px,transparent 1px);background-size:60px 60px;animation:gridPulse 10s ease-in-out infinite}
+    @keyframes gridPulse{0%,100%{opacity:.4}50%{opacity:.8}}
+    .particle{position:fixed;pointer-events:none;border-radius:50%;animation:particleFloat linear infinite;opacity:0;z-index:-3}
+    @keyframes particleFloat{0%{transform:translateY(100vh) rotate(0deg) scale(0);opacity:0}5%{opacity:.7;transform:translateY(95vh) rotate(36deg) scale(1)}50%{opacity:.5}95%{opacity:.7}100%{transform:translateY(-10vh) rotate(720deg) scale(.5);opacity:0}}
+    .star{position:fixed;width:2px;height:2px;background:#fff;border-radius:50%;pointer-events:none;z-index:-2;animation:twinkle linear infinite}
+    @keyframes twinkle{0%,100%{opacity:.1;transform:scale(1)}50%{opacity:.7;transform:scale(1.5)}}
+    .floating-paw{position:fixed;font-size:2rem;opacity:0;pointer-events:none;z-index:-1;animation:floatPaw 25s linear infinite}
+    @keyframes floatPaw{0%{transform:translateY(100vh) rotate(0deg);opacity:0}5%{opacity:.05}95%{opacity:.05}100%{transform:translateY(-10vh) rotate(360deg);opacity:0}}
+
+    header{text-align:center;padding:80px 20px 40px;position:relative;z-index:2}
+    .logo{display:inline-flex;align-items:center;gap:12px;font-size:1rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:14px 28px;border-radius:50px;background:linear-gradient(135deg,var(--primary),var(--secondary));box-shadow:0 10px 40px rgba(99,102,241,0.4);margin-bottom:30px;animation:logoFloat 4s ease-in-out infinite,logoAppear .8s ease-out;position:relative;overflow:hidden}
+    .logo::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(45deg,transparent 30%,rgba(255,255,255,0.15) 50%,transparent 70%);animation:logoShine 3s ease-in-out infinite}
+    @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @keyframes logoAppear{from{opacity:0;transform:translateY(-30px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes logoShine{0%{transform:translateX(-100%) rotate(45deg)}100%{transform:translateX(100%) rotate(45deg)}}
+    h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:800;margin-bottom:16px;background:linear-gradient(135deg,#fff 0%,var(--secondary) 50%,var(--accent) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 200%;animation:shimmer 4s ease-in-out infinite,titleAppear 1s ease-out .2s both}
+    @keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+    @keyframes titleAppear{from{opacity:0;transform:translateY(20px);filter:blur(10px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+    .subtitle{color:var(--text-muted);font-size:1.1rem;max-width:600px;margin:0 auto;line-height:1.8;animation:subtitleAppear 1s ease-out .4s both}
+    @keyframes subtitleAppear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+    .container{max-width:1200px;margin:0 auto;padding:20px;display:grid;grid-template-columns:1fr;gap:30px;position:relative;z-index:2}
+    @media(min-width:900px){.container{grid-template-columns:420px 1fr;align-items:start}}
+
+    .glass-card{background:var(--bg-card);border:1px solid var(--glass-border);border-radius:24px;padding:32px;backdrop-filter:blur(20px);box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.4,0,.2,1),box-shadow .4s ease}
+    .glass-card::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.02),transparent);animation:cardShine 6s ease-in-out infinite}
+    @keyframes cardShine{0%,100%{left:-100%}50%{left:100%}}
+    .glass-card::after{content:'';position:absolute;inset:0;border-radius:24px;padding:1px;background:linear-gradient(135deg,rgba(99,102,241,0),rgba(236,72,153,0),rgba(245,158,11,0));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transition:background .5s ease;pointer-events:none}
+    .glass-card:hover::after{background:linear-gradient(135deg,rgba(99,102,241,0.4),rgba(236,72,153,0.4),rgba(245,158,11,0.4))}
+    .glass-card:hover{box-shadow:0 30px 60px -15px rgba(0,0,0,0.6),0 0 40px rgba(99,102,241,0.08)}
+    .card-header{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+    .card-header .icon{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 8px 24px rgba(99,102,241,0.3);animation:iconPulse 3s ease-in-out infinite;transition:transform .3s ease}
+    .card-header .icon:hover{transform:rotate(-10deg) scale(1.1)}
+    @keyframes iconPulse{0%,100%{box-shadow:0 8px 24px rgba(99,102,241,0.3)}50%{box-shadow:0 8px 30px rgba(99,102,241,0.5)}}
+    .card-header h2{font-size:1.4rem;font-weight:700}
+    .form-group{margin-bottom:20px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    label{display:block;font-size:.85rem;font-weight:500;color:var(--text-muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;transition:color .3s}
+    .form-group:focus-within label{color:var(--primary)}
+    input,select,textarea{width:100%;padding:14px 16px;border:2px solid var(--glass-border);border-radius:14px;background:rgba(0,0,0,0.3);color:var(--text);font-family:inherit;font-size:1rem;transition:all .4s cubic-bezier(.4,0,.2,1);outline:none;cursor:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(99,102,241,0.15),0 0 20px rgba(99,102,241,0.1);transform:translateY(-2px);background:rgba(0,0,0,0.4)}
+    input:hover,select:hover,textarea:hover{border-color:rgba(99,102,241,0.3)}
+    input::placeholder,textarea::placeholder{color:var(--text-muted)}
+    select{cursor:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2394a3b8' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+    textarea{resize:vertical;min-height:80px}
+
+    .emoji-selector{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+    .emoji-btn{width:56px;height:56px;border:2px solid var(--glass-border);border-radius:16px;background:rgba(0,0,0,0.2);font-size:1.8rem;cursor:none;transition:all .4s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .emoji-btn::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(236,72,153,0.3),transparent);opacity:0;transition:opacity .3s}
+    .emoji-btn:hover{transform:scale(1.2) rotate(8deg);border-color:var(--primary);box-shadow:0 0 20px rgba(99,102,241,0.3)}
+    .emoji-btn:hover::before{opacity:1}
+    .emoji-btn.selected{border-color:var(--secondary);background:rgba(236,72,153,0.2);box-shadow:0 0 25px rgba(236,72,153,0.4);transform:scale(1.15);animation:selectedPulse 2s ease-in-out infinite}
+    @keyframes selectedPulse{0%,100%{box-shadow:0 0 20px rgba(236,72,153,0.3)}50%{box-shadow:0 0 35px rgba(236,72,153,0.5)}}
+    .submit-btn{width:100%;padding:18px;border:none;border-radius:16px;font-family:inherit;font-size:1.1rem;font-weight:700;color:#fff;cursor:none;background:linear-gradient(135deg,var(--primary),var(--secondary));background-size:200% 200%;box-shadow:0 15px 35px rgba(99,102,241,0.4);transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;animation:submitGlow 3s ease-in-out infinite}
+    @keyframes submitGlow{0%,100%{box-shadow:0 15px 35px rgba(99,102,241,0.4)}50%{box-shadow:0 15px 45px rgba(236,72,153,0.5)}}
+    .submit-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:left .6s ease}
+    .submit-btn:hover{background-position:100% 0;transform:translateY(-4px) scale(1.01);box-shadow:0 20px 50px rgba(236,72,153,0.5)}
+    .submit-btn:hover::before{left:100%}
+    .submit-btn:active{transform:translateY(-1px) scale(.98)}
+    .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,0.3);transform:scale(0);animation:rippleAnim .6s ease-out;pointer-events:none}
+    @keyframes rippleAnim{to{transform:scale(4);opacity:0}}
+    .stats-section{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+    .stat-card{flex:1;min-width:100px;padding:20px;border-radius:18px;background:var(--glass);border:1px solid var(--glass-border);text-align:center;transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+    .stat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(236,72,153,0.1));opacity:0;transition:opacity .3s}
+    .stat-card:hover{transform:translateY(-8px) scale(1.02);border-color:var(--primary);box-shadow:0 15px 30px rgba(99,102,241,0.2)}
+    .stat-card:hover::before{opacity:1}
+    .stat-value{font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--secondary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .3s;position:relative;z-index:1}
+    .stat-card:hover .stat-value{transform:scale(1.15)}
+    .stat-label{font-size:.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;position:relative;z-index:1}
+
+    .search-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+    .search-input{flex:1;min-width:200px}
+    .search-input input{width:100%}
+    .clear-btn{padding:14px 24px;border:2px solid var(--glass-border);border-radius:14px;background:transparent;color:var(--text);font-family:inherit;font-weight:600;cursor:none;transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+    .clear-btn::before{content:'';position:absolute;inset:0;background:rgba(239,68,68,0.1);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+    .clear-btn:hover{border-color:var(--danger);color:var(--danger);transform:translateY(-2px)}
+    .clear-btn:hover::before{transform:scaleX(1)}
+    .pet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+    .pet-card{border-radius:20px;border:1px solid var(--glass-border);overflow:hidden;background:linear-gradient(145deg,rgba(30,41,59,0.9),rgba(15,23,42,0.95));transition:all .5s cubic-bezier(.4,0,.2,1);position:relative}
+    .pet-card::before{content:'';position:absolute;inset:0;border-radius:20px;padding:1px;background:linear-gradient(135deg,transparent,transparent);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transition:background .5s ease;pointer-events:none;z-index:2}
+    .pet-card:hover::before{background:linear-gradient(135deg,var(--primary),var(--secondary),var(--accent))}
+    .pet-card:hover{transform:translateY(-12px) scale(1.02);box-shadow:0 30px 60px rgba(0,0,0,0.5),0 0 30px rgba(99,102,241,0.1)}
+    .pet-header{height:110px;background:linear-gradient(135deg,var(--primary),var(--secondary),var(--accent));background-size:200% 200%;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;overflow:hidden;animation:petHG 5s ease-in-out infinite}
+    @keyframes petHG{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+    .pet-header::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(255,255,255,0.3) 0%,transparent 50%),radial-gradient(circle at 80% 50%,rgba(255,255,255,0.2) 0%,transparent 50%);animation:headerShine 3s ease-in-out infinite}
+    .pet-header::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(45deg,transparent 40%,rgba(255,255,255,0.1) 50%,transparent 60%);animation:headerGlint 4s ease-in-out infinite}
+    @keyframes headerShine{0%,100%{opacity:.5}50%{opacity:1}}
+    @keyframes headerGlint{0%,100%{transform:translateX(-100%) rotate(45deg)}50%{transform:translateX(100%) rotate(45deg)}}
+    .pet-card:hover .pet-header{transform:scale(1.03);transition:transform .5s ease}
+    .pet-body{padding:24px}
+    .pet-name{font-size:1.5rem;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+    .pet-badge{font-size:.7rem;font-weight:600;padding:4px 12px;border-radius:20px;background:rgba(245,158,11,0.2);color:var(--accent);border:1px solid rgba(245,158,11,0.3);animation:badgePulse 2s ease-in-out infinite}
+    @keyframes badgePulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0.2)}50%{box-shadow:0 0 10px 2px rgba(245,158,11,0.15)}}
+    .pet-breed{color:var(--text-muted);font-size:.95rem;margin-bottom:16px}
+    .pet-details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+    .detail-item{padding:12px;border-radius:12px;background:rgba(0,0,0,0.2);font-size:.85rem;color:var(--text-muted);transition:all .3s ease}
+    .detail-item:hover{background:rgba(0,0,0,0.35);transform:translateY(-2px)}
+    .detail-item strong{display:block;color:var(--text);font-size:.95rem;margin-top:4px}
+    .pet-notes{grid-column:1/-1;margin-top:8px}
+    .pet-actions{display:flex;gap:12px;margin-top:20px}
+    .action-btn{flex:1;padding:12px;border-radius:12px;border:2px solid var(--glass-border);background:transparent;color:var(--text-muted);font-family:inherit;font-weight:600;cursor:none;transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+    .action-btn::before{content:'';position:absolute;inset:0;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+    .action-btn.edit::before{background:rgba(99,102,241,0.1)}
+    .action-btn.delete::before{background:rgba(239,68,68,0.1)}
+    .action-btn:hover::before{transform:scaleX(1)}
+    .action-btn.edit:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-3px);box-shadow:0 8px 20px rgba(99,102,241,0.2)}
+    .action-btn.delete:hover{border-color:var(--danger);color:var(--danger);transform:translateY(-3px);box-shadow:0 8px 20px rgba(239,68,68,0.2)}
+    .empty-state{text-align:center;padding:60px 20px;border:2px dashed var(--glass-border);border-radius:24px;color:var(--text-muted);grid-column:1/-1}
+    .empty-state .icon{font-size:4rem;margin-bottom:16px;display:inline-block;animation:emptyBounce 2s ease-in-out infinite}
+    @keyframes emptyBounce{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-15px) rotate(-5deg)}75%{transform:translateY(-10px) rotate(5deg)}}
+
+    .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px) scale(.8);padding:16px 28px;border-radius:16px;background:var(--bg-card);border:1px solid var(--glass-border);backdrop-filter:blur(20px);box-shadow:0 20px 50px rgba(0,0,0,0.5);display:flex;align-items:center;gap:12px;font-weight:600;z-index:1000;opacity:0;transition:all .5s cubic-bezier(.4,0,.2,1);overflow:hidden}
+    .toast::after{content:'';position:absolute;bottom:0;left:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--secondary));width:100%;transform-origin:left;animation:toastProgress 3s linear forwards}
+    @keyframes toastProgress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+    .toast.show{transform:translateX(-50%) translateY(0) scale(1);opacity:1}
+    footer{text-align:center;padding:40px 20px;color:var(--text-muted);font-size:.9rem;border-top:1px solid var(--glass-border);margin-top:40px;position:relative;z-index:2}
+    footer strong{color:var(--secondary)}
+    footer::before{content:'';position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:100px;height:2px;background:linear-gradient(90deg,transparent,var(--secondary),transparent);animation:footerLine 3s ease-in-out infinite}
+    @keyframes footerLine{0%,100%{width:100px;opacity:.5}50%{width:200px;opacity:1}}
+    .reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .reveal-delay-1{transition-delay:.1s}
+    .reveal-delay-2{transition-delay:.2s}
+    .reveal-delay-3{transition-delay:.3s}
+    @media(max-width:600px){.form-row{grid-template-columns:1fr}.pet-grid{grid-template-columns:1fr}.stats-section{justify-content:center}header{padding:50px 16px 30px}}
   </style>
 </head>
 <body>
-  <div class="bg-animation"></div>
-  
+  <div class="bg-aurora"><div class="aurora-layer aurora-1"></div><div class="aurora-layer aurora-2"></div><div class="aurora-layer aurora-3"></div></div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="bg-grid"></div>
+  <div class="cursor-dot" id="cursorDot"></div><div class="cursor-ring" id="cursorRing"></div><div class="cursor-glow" id="cursorGlow"></div>
   <header>
-    <div class="logo">
-      <span>🐾</span>
-      <span>PetHaven</span>
-    </div>
+    <div class="logo"><span>&#x1F43E;</span><span>PetHaven</span></div>
     <h1>Registro de Mascotas</h1>
-    <p class="subtitle">Registra y administra las mascotas de tu hogar de forma fácil y elegante. Todos tus datos se guardan localmente en tu navegador.</p>
+    <p class="subtitle">Registra y administra las mascotas de tu hogar de forma f&#225;cil y elegante. Todos tus datos se guardan localmente en tu navegador.</p>
   </header>
-
   <main class="container">
-    <!-- Registration Form -->
-    <section class="glass-card" id="formSection">
-      <div class="card-header">
-        <div class="icon">📝</div>
-        <h2>Nueva Mascota</h2>
-      </div>
-      
+    <section class="glass-card reveal" id="formSection">
+      <div class="card-header"><div class="icon">&#x1F4DD;</div><h2>Nueva Mascota</h2></div>
       <form id="petForm" novalidate>
-        <div class="form-group">
-          <label for="petName">Nombre *</label>
-          <input type="text" id="petName" placeholder="Ej: Max, Luna, Rocky..." required>
+        <div class="form-group reveal reveal-delay-1"><label for="petName">Nombre *</label><input type="text" id="petName" placeholder="Ej: Max, Luna, Rocky..." required></div>
+        <div class="form-row reveal reveal-delay-2">
+          <div class="form-group"><label for="petType">Tipo *</label><select id="petType" required><option value="">Seleccionar...</option><option value="Perro">&#x1F415; Perro</option><option value="Gato">&#x1F431; Gato</option><option value="Conejo">&#x1F430; Conejo</option><option value="Hamster">&#x1F439; H&#225;mster</option><option value="Ave">&#x1F426; Ave</option><option value="Tortuga">&#x1F422; Tortuga</option><option value="Pez">&#x1F420; Pez</option><option value="Otro">&#x1F43E; Otro</option></select></div>
+          <div class="form-group"><label for="petBreed">Raza</label><input type="text" id="petBreed" placeholder="Ej: Labrador, Siam&#233;s..."></div>
         </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="petType">Tipo *</label>
-            <select id="petType" required>
-              <option value="">Seleccionar...</option>
-              <option value="Perro">🐕 Perro</option>
-              <option value="Gato">🐱 Gato</option>
-              <option value="Conejo">🐰 Conejo</option>
-              <option value="Hámster">🐹 Hámster</option>
-              <option value="Ave">🐦 Ave</option>
-              <option value="Tortuga">🐢 Tortuga</option>
-              <option value="Pez">🐠 Pez</option>
-              <option value="Otro">🐾 Otro</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="petBreed">Raza</label>
-            <input type="text" id="petBreed" placeholder="Ej: Labrador, Siamés...">
-          </div>
+        <div class="form-row reveal reveal-delay-3">
+          <div class="form-group"><label for="petAge">Edad *</label><input type="number" id="petAge" placeholder="A&#241;os" min="0" step="0.5" required></div>
+          <div class="form-group"><label for="petWeight">Peso (kg)</label><input type="number" id="petWeight" placeholder="Kilogramos" min="0" step="0.1"></div>
         </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="petAge">Edad *</label>
-            <input type="number" id="petAge" placeholder="Años" min="0" step="0.5" required>
-          </div>
-          <div class="form-group">
-            <label for="petWeight">Peso (kg)</label>
-            <input type="number" id="petWeight" placeholder="Kilogramos" min="0" step="0.1">
-          </div>
+        <div class="form-row reveal reveal-delay-3">
+          <div class="form-group"><label for="petGender">Sexo</label><select id="petGender"><option value="">No especificado</option><option value="Macho">Macho</option><option value="Hembra">Hembra</option></select></div>
+          <div class="form-group"><label for="petColor">Color / Pelaje</label><input type="text" id="petColor" placeholder="Ej: Negro, Blanco y negro..."></div>
         </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="petGender">Sexo</label>
-            <select id="petGender">
-              <option value="">No especificado</option>
-              <option value="Macho">Macho</option>
-              <option value="Hembra">Hembra</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="petColor">Color / Pelaje</label>
-            <input type="text" id="petColor" placeholder="Ej: Negro, Blanco y negro...">
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>Ícono de Mascota</label>
+        <div class="form-group reveal reveal-delay-2">
+          <label>&#x1F3FA; &#205;cono de Mascota</label>
           <div class="emoji-selector" id="emojiSelector">
-            <button type="button" class="emoji-btn selected" data-emoji="🐕">🐕</button>
-            <button type="button" class="emoji-btn" data-emoji="🐱">🐱</button>
-            <button type="button" class="emoji-btn" data-emoji="🐰">🐰</button>
-            <button type="button" class="emoji-btn" data-emoji="🐹">🐹</button>
-            <button type="button" class="emoji-btn" data-emoji="🐦">🐦</button>
-            <button type="button" class="emoji-btn" data-emoji="🐢">🐢</button>
-            <button type="button" class="emoji-btn" data-emoji="🐠">🐠</button>
-            <button type="button" class="emoji-btn" data-emoji="🐾">🐾</button>
+            <button type="button" class="emoji-btn selected" data-emoji="&#x1F415;">&#x1F415;</button>
+            <button type="button" class="emoji-btn" data-emoji="&#x1F431;">&#x1F431;</button>
+            <button type="button" class="emoji-btn" data-emoji="&#x1F430;">&#x1F430;</button>
+            <button type="button" class="emoji-btn" data-emoji="&#x1F439;">&#x1F439;</button>
+            <button type="button" class="emoji-btn" data-emoji="&#x1F426;">&#x1F426;</button>
+            <button type="button" class="emoji-btn" data-emoji="&#x1F422;">&#x1F422;</button>
+            <button type="button" class="emoji-btn" data-emoji="&#x1F420;">&#x1F420;</button>
+            <button type="button" class="emoji-btn" data-emoji="&#x1F43E;">&#x1F43E;</button>
           </div>
         </div>
-
-        <div class="form-group">
-          <label for="petNotes">Notas / Cuidados</label>
-          <textarea id="petNotes" placeholder="Alergias, vacunas, preferencias, anécdotas..."></textarea>
-        </div>
-
-        <button type="submit" class="submit-btn" id="submitBtn">
-          ✨ Registrar Mascota
-        </button>
+        <div class="form-group reveal reveal-delay-3"><label for="petNotes">Notas / Cuidados</label><textarea id="petNotes" placeholder="Alergias, vacunas, preferencias, an&#233;cdotas..."></textarea></div>
+        <button type="submit" class="submit-btn reveal reveal-delay-3" id="submitBtn">&#x2728; Registrar Mascota</button>
       </form>
     </section>
-
-    <!-- Pet Listings -->
-    <section class="glass-card" id="listSection">
-      <div class="card-header">
-        <div class="icon">📋</div>
-        <h2>Mascotas Registradas</h2>
-      </div>
-
+    <section class="glass-card reveal" id="listSection" style="transition-delay:.15s">
+      <div class="card-header"><div class="icon">&#x1F4CB;</div><h2>Mascotas Registradas</h2></div>
       <div class="stats-section" id="stats">
-        <div class="stat-card">
-          <div class="stat-value" id="totalCount">0</div>
-          <div class="stat-label">Total</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" id="dogCount">0</div>
-          <div class="stat-label">Perros</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" id="catCount">0</div>
-          <div class="stat-label">Gatos</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" id="totalWeight">0</div>
-          <div class="stat-label">Kg Total</div>
-        </div>
+        <div class="stat-card"><div class="stat-value" id="totalCount">0</div><div class="stat-label">Total</div></div>
+        <div class="stat-card"><div class="stat-value" id="dogCount">0</div><div class="stat-label">Perros</div></div>
+        <div class="stat-card"><div class="stat-value" id="catCount">0</div><div class="stat-label">Gatos</div></div>
+        <div class="stat-card"><div class="stat-value" id="totalWeight">0</div><div class="stat-label">Kg Total</div></div>
       </div>
-
-      <div class="search-bar">
-        <div class="search-input">
-          <input type="text" id="searchInput" placeholder="🔍 Buscar por nombre o raza...">
-        </div>
-        <button class="clear-btn" id="clearAllBtn">🗑️ Limpiar Todo</button>
-      </div>
-
+      <div class="search-bar"><div class="search-input"><input type="text" id="searchInput" placeholder="&#x1F50D; Buscar por nombre o raza..."></div><button class="clear-btn" id="clearAllBtn">&#x1F5D1;&#xFE0F; Limpiar Todo</button></div>
       <div class="pet-grid" id="petGrid"></div>
     </section>
   </main>
-
-  <!-- About Section -->
-  <section class="glass-card" style="max-width: 800px; margin: 40px auto; text-align: center;">
-    <div class="card-header" style="justify-content: center;">
-      <div class="icon">ℹ️</div>
-      <h2>Sobre PetHaven</h2>
-    </div>
-    <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 20px;">
-      PetHaven es una aplicación web diseñada para ayudar a las familias a mantener un registro organizado de sus mascotas. 
-      Permite registrar información importante como nombre, raza, edad, peso y cuidados especiales.
-    </p>
-    <p style="color: var(--text-muted); line-height: 1.8;">
-      Todos los datos se almacenan de forma segura en tu navegador本地, 
-      sin necesidad de servidores externos. ¡Tus mascotas están en buenas manos! 🐾
-    </p>
+  <section class="glass-card reveal" style="max-width:800px;margin:40px auto;text-align:center;position:relative;z-index:2">
+    <div class="card-header" style="justify-content:center"><div class="icon">&#x2139;&#xFE0F;</div><h2>Sobre PetHaven</h2></div>
+    <p style="color:var(--text-muted);line-height:1.8;margin-bottom:20px">PetHaven es una aplicaci&#243;n web dise&#241;ada para ayudar a las familias a mantener un registro organizado de sus mascotas. Permite registrar informaci&#243;n importante como nombre, raza, edad, peso y cuidados especiales.</p>
+    <p style="color:var(--text-muted);line-height:1.8">Todos los datos se almacenan de forma segura en tu navegador, sin necesidad de servidores externos. &#161;Tus mascotas est&#225;n en buenas manos! &#x1F43E;</p>
   </section>
-
   <footer>
-    <p>Hecho con <strong>❤️</strong> para las mascotas · Los datos se guardan localmente en tu navegador</p>
-    <p style="margin-top: 8px; font-size: 0.8rem;">© 2026 PetHaven · Alvarez Meza Jean Carlo</p>
+    <p>Hecho con <strong>&#x2764;&#xFE0F;</strong> para las mascotas &#183; Los datos se guardan localmente en tu navegador</p>
+    <p style="margin-top:8px;font-size:0.8rem">&copy; 2026 PetHaven &#183; Alvarez Meza Jean Carlo</p>
   </footer>
-
   <div class="toast" id="toast"></div>
 
-  <script>
-    // Pet Registration App
-    const App = {
-      STORAGE_KEY: 'pethaven_pets',
-      pets: [],
-      selectedEmoji: '🐕',
-      editingId: null,
-
-      init() {
-        this.loadPets();
-        this.setupEventListeners();
-        this.createParticles();
-        this.render();
-      },
-
-      loadPets() {
-        const stored = localStorage.getItem(this.STORAGE_KEY);
-        if (stored) {
-          this.pets = JSON.parse(stored);
-        } else {
-          // Sample data
-          this.pets = [
-            {
-              id: 1,
-              name: 'Max',
-              type: 'Perro',
-              breed: 'Labrador Retriever',
-              age: 3,
-              weight: 30,
-              gender: 'Macho',
-              color: 'Dorado',
-              emoji: '🐕',
-              notes: 'Muy juguetón, le encanta nadar y pasear por el parque.'
-            },
-            {
-              id: 2,
-              name: 'Luna',
-              type: 'Gato',
-              breed: 'Siamés',
-              age: 2,
-              weight: 4,
-              gender: 'Hembra',
-              color: 'Crema y marrón',
-              emoji: '🐱',
-              notes: 'Independiente pero cariñosa. Le gusta dormir en ventanas.'
-            }
-          ];
-          this.savePets();
-        }
-      },
-
-      savePets() {
-        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.pets));
-      },
-
-      setupEventListeners() {
-        // Form submission
-        document.getElementById('petForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          this.handleSubmit();
-        });
-
-        // Emoji selector
-        document.querySelectorAll('.emoji-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
-            btn.classList.add('selected');
-            this.selectedEmoji = btn.dataset.emoji;
-          });
-        });
-
-        // Search
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-          this.render(e.target.value);
-        });
-
-        // Clear all
-        document.getElementById('clearAllBtn').addEventListener('click', () => {
-          if (this.pets.length === 0) return;
-          if (confirm('¿Estás seguro de eliminar TODAS las mascotas?')) {
-            this.pets = [];
-            this.savePets();
-            this.render();
-            this.showToast('🗑️ Registro vaciado');
-          }
-        });
-
-        // Pet actions (delegation)
-        document.getElementById('petGrid').addEventListener('click', (e) => {
-          const editBtn = e.target.closest('.edit');
-          const deleteBtn = e.target.closest('.delete');
-          
-          if (editBtn) {
-            this.editPet(parseInt(editBtn.dataset.id));
-          } else if (deleteBtn) {
-            this.deletePet(parseInt(deleteBtn.dataset.id));
-          }
-        });
-      },
-
-      handleSubmit() {
-        const name = document.getElementById('petName').value.trim();
-        const type = document.getElementById('petType').value;
-        const age = document.getElementById('petAge').value;
-
-        if (!name || !type || !age) {
-          this.showToast('⚠️ Por favor completa los campos obligatorios');
-          return;
-        }
-
-        const petData = {
-          name,
-          type,
-          breed: document.getElementById('petBreed').value.trim(),
-          age: parseFloat(age),
-          weight: document.getElementById('petWeight').value ? parseFloat(document.getElementById('petWeight').value) : null,
-          gender: document.getElementById('petGender').value,
-          color: document.getElementById('petColor').value.trim(),
-          emoji: this.selectedEmoji,
-          notes: document.getElementById('petNotes').value.trim()
-        };
-
-        if (this.editingId) {
-          petData.id = this.editingId;
-          this.pets = this.pets.map(p => p.id === this.editingId ? petData : p);
-          this.showToast(`✏️ ${petData.name} actualizada`);
-        } else {
-          petData.id = Date.now();
-          this.pets.unshift(petData);
-          this.showToast(`🐾 ${petData.name} registrada`);
-        }
-
-        this.savePets();
-        this.resetForm();
-        this.render();
-      },
-
-      resetForm() {
-        document.getElementById('petForm').reset();
-        this.editingId = null;
-        this.selectedEmoji = '🐕';
-        document.querySelectorAll('.emoji-btn').forEach(btn => {
-          btn.classList.toggle('selected', btn.dataset.emoji === '🐕');
-        });
-        document.getElementById('submitBtn').textContent = '✨ Registrar Mascota';
-      },
-
-      editPet(id) {
-        const pet = this.pets.find(p => p.id === id);
-        if (!pet) return;
-
-        this.editingId = id;
-        document.getElementById('petName').value = pet.name;
-        document.getElementById('petType').value = pet.type;
-        document.getElementById('petBreed').value = pet.breed || '';
-        document.getElementById('petAge').value = pet.age;
-        document.getElementById('petWeight').value = pet.weight || '';
-        document.getElementById('petGender').value = pet.gender || '';
-        document.getElementById('petColor').value = pet.color || '';
-        document.getElementById('petNotes').value = pet.notes || '';
-        
-        this.selectedEmoji = pet.emoji || '🐕';
-        document.querySelectorAll('.emoji-btn').forEach(btn => {
-          btn.classList.toggle('selected', btn.dataset.emoji === this.selectedEmoji);
-        });
-
-        document.getElementById('submitBtn').textContent = '💾 Guardar Cambios';
-        document.getElementById('formSection').scrollIntoView({ behavior: 'smooth' });
-        this.showToast(`📝 Editando a ${pet.name}`);
-      },
-
-      deletePet(id) {
-        const card = document.querySelector(`[data-id="${id}"]`).closest('.pet-card');
-        card.style.transform = 'scale(0.8)';
-        card.style.opacity = '0';
-
-        setTimeout(() => {
-          const pet = this.pets.find(p => p.id === id);
-          this.pets = this.pets.filter(p => p.id !== id);
-          this.savePets();
-          if (this.editingId === id) this.resetForm();
-          this.render();
-          this.showToast(`🗑️ ${pet?.name || 'Mascota'} eliminada`);
-        }, 300);
-      },
-
-      render(filter = '') {
-        const grid = document.getElementById('petGrid');
-        let filtered = this.pets;
-
-        if (filter) {
-          const f = filter.toLowerCase();
-          filtered = this.pets.filter(p => 
-            p.name.toLowerCase().includes(f) || 
-            (p.breed && p.breed.toLowerCase().includes(f))
-          );
-        }
-
-        if (filtered.length === 0) {
-          grid.innerHTML = `
-            <div class="empty-state">
-              <div class="icon">🐾</div>
-              <p>${this.pets.length === 0 
-                ? 'Aún no hay mascotas registradas. ¡Añade la primera!' 
-                : 'No se encontraron resultados para tu búsqueda.'}</p>
-            </div>
-          `;
-        } else {
-          grid.innerHTML = filtered.map((pet, index) => `
-            <article class="pet-card" style="animation-delay: ${index * 0.1}s">
-              <div class="pet-header">${pet.emoji || '🐾'}</div>
-              <div class="pet-body">
-                <div class="pet-name">
-                  ${this.escapeHtml(pet.name)}
-                  ${pet.age ? `<span class="pet-badge">${this.formatAge(pet.age)}</span>` : ''}
-                </div>
-                <div class="pet-breed">${this.escapeHtml(pet.breed || 'Sin raza')} · ${this.escapeHtml(pet.type)}</div>
-                
-                <div class="pet-details">
-                  <div class="detail-item">
-                    Edad
-                    <strong>${this.formatAge(pet.age)}</strong>
-                  </div>
-                  <div class="detail-item">
-                    Peso
-                    <strong>${pet.weight ? pet.weight + ' kg' : '—'}</strong>
-                  </div>
-                  <div class="detail-item">
-                    Color
-                    <strong>${this.escapeHtml(pet.color || '—')}</strong>
-                  </div>
-                  <div class="detail-item">
-                    Sexo
-                    <strong>${this.escapeHtml(pet.gender || '—')}</strong>
-                  </div>
-                  ${pet.notes ? `
-                    <div class="detail-item pet-notes">
-                      Notas
-                      <strong>${this.escapeHtml(pet.notes)}</strong>
-                    </div>
-                  ` : ''}
-                </div>
-
-                <div class="pet-actions">
-                  <button class="action-btn edit" data-id="${pet.id}">✏️ Editar</button>
-                  <button class="action-btn delete" data-id="${pet.id}">🗑️ Eliminar</button>
-                </div>
-              </div>
-            </article>
-          `).join('');
-        }
-
-        this.updateStats();
-      },
-
-      updateStats() {
-        document.getElementById('totalCount').textContent = this.pets.length;
-        document.getElementById('dogCount').textContent = this.pets.filter(p => p.type === 'Perro').length;
-        document.getElementById('catCount').textContent = this.pets.filter(p => p.type === 'Gato').length;
-        
-        const totalWeight = this.pets.reduce((sum, p) => sum + (p.weight || 0), 0);
-        document.getElementById('totalWeight').textContent = totalWeight.toFixed(1);
-      },
-
-      formatAge(age) {
-        if (!age) return '—';
-        if (age < 1) return Math.round(age * 12) + ' meses';
-        return Number.isInteger(age) ? age + ' años' : age.toFixed(1) + ' años';
-      },
-
-      escapeHtml(str) {
-        const div = document.createElement('div');
-        div.textContent = str;
-        return div.innerHTML;
-      },
-
-      showToast(message) {
-        const toast = document.getElementById('toast');
-        toast.textContent = message;
-        toast.classList.add('show');
-        
-        setTimeout(() => {
-          toast.classList.remove('show');
-        }, 3000);
-      },
-
-      createParticles() {
-        const colors = ['rgba(99, 102, 241, 0.6)', 'rgba(236, 72, 153, 0.6)', 'rgba(245, 158, 11, 0.6)'];
-        
-        for (let i = 0; i < 20; i++) {
-          const particle = document.createElement('div');
-          particle.className = 'particle';
-          particle.style.width = particle.style.height = Math.random() * 8 + 4 + 'px';
-          particle.style.left = Math.random() * 100 + 'vw';
-          particle.style.background = colors[Math.floor(Math.random() * colors.length)];
-          particle.style.animationDuration = Math.random() * 15 + 10 + 's';
-          particle.style.animationDelay = Math.random() * -20 + 's';
-          document.body.appendChild(particle);
-        }
-      }
-    };
-
-    // Initialize app
-    document.addEventListener('DOMContentLoaded', () => App.init());
-  </script>
+<script>
+const App={
+  STORAGE_KEY:'pethaven_pets',pets:[],selectedEmoji:'&#x1F415;',editingId:null,
+  init(){
+    this.loadPets();this.setupEventListeners();this.createParticles();
+    this.createStars();this.createFloatingPaws();this.initCursor();
+    this.initScrollReveal();this.initRippleEffect();this.render();
+  },
+  initCursor(){
+    if(window.innerWidth<=768)return;
+    const dot=document.getElementById('cursorDot'),ring=document.getElementById('cursorRing'),glow=document.getElementById('cursorGlow');
+    let mx=0,my=0,rx=0,ry=0,gx=0,gy=0;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+    document.addEventListener('mousedown',()=>{dot.classList.add('clicking');ring.classList.add('clicking')});
+    document.addEventListener('mouseup',()=>{dot.classList.remove('clicking');ring.classList.remove('clicking')});
+    const ht='a,button,input,select,textarea,.emoji-btn,.action-btn,.stat-card,.pet-card,.clear-btn,.submit-btn';
+    document.addEventListener('mouseover',e=>{if(e.target.closest(ht)){dot.classList.add('hovering');ring.classList.add('hovering')}});
+    document.addEventListener('mouseout',e=>{if(e.target.closest(ht)){dot.classList.remove('hovering');ring.classList.remove('hovering')}});
+    function animate(){
+      rx+=(mx-rx)*0.15;ry+=(my-ry)*0.15;gx+=(mx-gx)*0.08;gy+=(my-gy)*0.08;
+      ring.style.left=rx+'px';ring.style.top=ry+'px';glow.style.left=gx+'px';glow.style.top=gy+'px';
+      requestAnimationFrame(animate);
+    }
+    animate();
+  },
+  initScrollReveal(){
+    const els=document.querySelectorAll('.reveal');
+    const obs=new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+    },{threshold:0.1});
+    els.forEach(el=>obs.observe(el));
+  },
+  initRippleEffect(){
+    document.addEventListener('click',e=>{
+      const btn=e.target.closest('.submit-btn,.clear-btn,.action-btn,.emoji-btn');
+      if(!btn)return;
+      const r=document.createElement('span');r.className='ripple';
+      const rect=btn.getBoundingClientRect();
+      const sz=Math.max(rect.width,rect.height);
+      r.style.width=r.style.height=sz+'px';
+      r.style.left=(e.clientX-rect.left-sz/2)+'px';
+      r.style.top=(e.clientY-rect.top-sz/2)+'px';
+      btn.appendChild(r);setTimeout(()=>r.remove(),600);
+    });
+  },
+  loadPets(){
+    const s=localStorage.getItem(this.STORAGE_KEY);
+    if(s){this.pets=JSON.parse(s)}else{
+      this.pets=[
+        {id:1,name:'Max',type:'Perro',breed:'Labrador Retriever',age:3,weight:30,gender:'Macho',color:'Dorado',emoji:'&#x1F415;',notes:'Muy juguet&#243;n, le encanta nadar y pasear por el parque.'},
+        {id:2,name:'Luna',type:'Gato',breed:'Siam&#233;s',age:2,weight:4,gender:'Hembra',color:'Crema y marr&#243;n',emoji:'&#x1F431;',notes:'Independiente pero cari&#241;osa. Le gusta dormir en ventanas.'}
+      ];this.savePets();
+    }
+  },
+  savePets(){localStorage.setItem(this.STORAGE_KEY,JSON.stringify(this.pets))},
+  setupEventListeners(){
+    document.getElementById('petForm').addEventListener('submit',e=>{e.preventDefault();this.handleSubmit()});
+    document.querySelectorAll('.emoji-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{document.querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');this.selectedEmoji=btn.dataset.emoji});
+    });
+    document.getElementById('searchInput').addEventListener('input',e=>{this.render(e.target.value)});
+    document.getElementById('clearAllBtn').addEventListener('click',()=>{
+      if(this.pets.length===0)return;
+      if(confirm('\u00BFEst\u00e1s seguro de eliminar TODAS las mascotas?')){this.pets=[];this.savePets();this.render();this.showToast('\uD83D\uDDD1\uFE0F Registro vaciado')}
+    });
+    document.getElementById('petGrid').addEventListener('click',e=>{
+      const editBtn=e.target.closest('.edit'),delBtn=e.target.closest('.delete');
+      if(editBtn)this.editPet(parseInt(editBtn.dataset.id));
+      else if(delBtn)this.deletePet(parseInt(delBtn.dataset.id));
+    });
+  },
+  handleSubmit(){
+    const name=document.getElementById('petName').value.trim(),type=document.getElementById('petType').value,age=document.getElementById('petAge').value;
+    if(!name||!type||!age){this.showToast('\u26A0\uFE0F Por favor completa los campos obligatorios');return}
+    const d={name,type,breed:document.getElementById('petBreed').value.trim(),age:parseFloat(age),weight:document.getElementById('petWeight').value?parseFloat(document.getElementById('petWeight').value):null,gender:document.getElementById('petGender').value,color:document.getElementById('petColor').value.trim(),emoji:this.selectedEmoji,notes:document.getElementById('petNotes').value.trim()};
+    if(this.editingId){d.id=this.editingId;this.pets=this.pets.map(p=>p.id===this.editingId?d:p);this.showToast('\u270F\uFE0F '+d.name+' actualizada')}
+    else{d.id=Date.now();this.pets.unshift(d);this.showToast('\uD83D\uDC3E '+d.name+' registrada')}
+    this.savePets();this.resetForm();this.render();
+  },
+  resetForm(){
+    document.getElementById('petForm').reset();this.editingId=null;this.selectedEmoji='&#x1F415;';
+    document.querySelectorAll('.emoji-btn').forEach(b=>{b.classList.toggle('selected',b.dataset.emoji==='&#x1F415;')});
+    document.getElementById('submitBtn').textContent='\u2728 Registrar Mascota';
+  },
+  editPet(id){
+    const p=this.pets.find(x=>x.id===id);if(!p)return;this.editingId=id;
+    document.getElementById('petName').value=p.name;document.getElementById('petType').value=p.type;
+    document.getElementById('petBreed').value=p.breed||'';document.getElementById('petAge').value=p.age;
+    document.getElementById('petWeight').value=p.weight||'';document.getElementById('petGender').value=p.gender||'';
+    document.getElementById('petColor').value=p.color||'';document.getElementById('petNotes').value=p.notes||'';
+    this.selectedEmoji=p.emoji||'&#x1F415;';document.querySelectorAll('.emoji-btn').forEach(b=>{b.classList.toggle('selected',b.dataset.emoji===this.selectedEmoji)});
+    document.getElementById('submitBtn').textContent='\uD83D\uDCBE Guardar Cambios';
+    document.getElementById('formSection').scrollIntoView({behavior:'smooth'});this.showToast('\uD83D\uDDCC Editando a '+p.name);
+  },
+  deletePet(id){
+    const card=document.querySelector('[data-id="'+id+'"]').closest('.pet-card');
+    card.style.transform='scale(0.8)';card.style.opacity='0';
+    setTimeout(()=>{
+      const p=this.pets.find(x=>x.id===id);this.pets=this.pets.filter(x=>x.id!==id);this.savePets();
+      if(this.editingId===id)this.resetForm();this.render();this.showToast('\uD83D\uDDD1\uFE0F '+(p?.name||'Mascota')+' eliminada');
+    },300);
+  },
+  render(filter=''){
+    const grid=document.getElementById('petGrid');let f=this.pets;
+    if(filter){const fl=filter.toLowerCase();f=this.pets.filter(p=>p.name.toLowerCase().includes(fl)||(p.breed&&p.breed.toLowerCase().includes(fl)))}
+    if(f.length===0){
+      grid.innerHTML='<div class="empty-state"><div class="icon">&#x1F43E;</div><p>'+(this.pets.length===0?'\u00A1A\u00FAn no hay mascotas registradas. \u00A1A\u00F1ade la primera!':'No se encontraron resultados para tu b\u00FAsqueda.')+'</p></div>';
+    }else{
+      grid.innerHTML=f.map((p,i)=>'<article class="pet-card" style="animation-delay:'+i*0.1+'s"><div class="pet-header">'+(p.emoji||'&#x1F43E;')+'</div><div class="pet-body"><div class="pet-name">'+this.esc(p.name)+(p.age?'<span class="pet-badge">'+this.fmtAge(p.age)+'</span>':'')+'</div><div class="pet-breed">'+this.esc(p.breed||'Sin raza')+' \u00B7 '+this.esc(p.type)+'</div><div class="pet-details"><div class="detail-item">Edad<strong>'+this.fmtAge(p.age)+'</strong></div><div class="detail-item">Peso<strong>'+(p.weight?p.weight+' kg':'\u2014')+'</strong></div><div class="detail-item">Color<strong>'+this.esc(p.color||'\u2014')+'</strong></div><div class="detail-item">Sexo<strong>'+this.esc(p.gender||'\u2014')+'</strong></div>'+(p.notes?'<div class="detail-item pet-notes">Notas<strong>'+this.esc(p.notes)+'</strong></div>':'')+'</div><div class="pet-actions"><button class="action-btn edit" data-id="'+p.id+'">\u270F\uFE0F Editar</button><button class="action-btn delete" data-id="'+p.id+'">\uD83D\uDDD1\uFE0F Eliminar</button></div></div></article>').join('');
+    }
+    this.updateStats();
+  },
+  updateStats(){
+    document.getElementById('totalCount').textContent=this.pets.length;
+    document.getElementById('dogCount').textContent=this.pets.filter(p=>p.type==='Perro').length;
+    document.getElementById('catCount').textContent=this.pets.filter(p=>p.type==='Gato').length;
+    document.getElementById('totalWeight').textContent=this.pets.reduce((s,p)=>s+(p.weight||0),0).toFixed(1);
+  },
+  fmtAge(a){if(!a)return'\u2014';if(a<1)return Math.round(a*12)+' meses';return Number.isInteger(a)?a+' a\u00F1os':a.toFixed(1)+' a\u00F1os'},
+  esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML},
+  showToast(m){
+    const t=document.getElementById('toast');t.textContent=m;t.classList.remove('show');void t.offsetWidth;
+    t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);
+  },
+  createParticles(){
+    const c=['rgba(99,102,241,0.6)','rgba(236,72,153,0.6)','rgba(245,158,11,0.6)','rgba(16,185,129,0.5)','rgba(139,92,246,0.5)'];
+    for(let i=0;i<30;i++){const p=document.createElement('div');p.className='particle';p.style.width=p.style.height=Math.random()*8+3+'px';p.style.left=Math.random()*100+'vw';p.style.background=c[Math.floor(Math.random()*c.length)];p.style.animationDuration=Math.random()*15+10+'s';p.style.animationDelay=Math.random()*-25+'s';document.body.appendChild(p)}
+  },
+  createStars(){
+    for(let i=0;i<50;i++){const s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.animationDuration=Math.random()*3+2+'s';s.style.animationDelay=Math.random()*5+'s';document.body.appendChild(s)}
+  },
+  createFloatingPaws(){
+    const emojis=['&#x1F43E;','&#x1F431;','&#x1F415;','&#x2B50;'];
+    for(let i=0;i<8;i++){const p=document.createElement('div');p.className='floating-paw';p.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];p.style.left=Math.random()*100+'vw';p.style.fontSize=Math.random()*1.5+1+'rem';p.style.animationDuration=Math.random()*15+20+'s';p.style.animationDelay=Math.random()*-30+'s';document.body.appendChild(p)}
+  }
+};
+document.addEventListener('DOMContentLoaded',()=>App.init());
+</script>
 </body>
 </html>
